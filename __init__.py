@@ -1,4 +1,5 @@
 from .loader_nodes import LoadImagesWithCaptionsFromDir, LoadImageWithCaption
+from .lora_nodes import MergeLorasToFile
 from .nodes import ImageDimensionFitter, ImagePaddingCalculator, PathSplitter
 from .resize_nodes import ImageResizeLanczos3NonSeparable
 from .resolution_nodes import ResolutionSelectorFromDimensions
@@ -13,6 +14,7 @@ NODE_CLASS_MAPPINGS = {
     "ImageResizeLanczos3NonSeparable": ImageResizeLanczos3NonSeparable,
     "LoadImageWithCaption": LoadImageWithCaption,
     "LoadImagesWithCaptionsFromDir": LoadImagesWithCaptionsFromDir,
+    "MergeLorasToFile": MergeLorasToFile,
     "PathSplitter": PathSplitter,
     "RandomLineConcatenator": RandomLineConcatenator,
     "ResolutionSelectorFromDimensions": ResolutionSelectorFromDimensions,
@@ -25,6 +27,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "ImageResizeLanczos3NonSeparable": "Image Resize (Lanczos 3 non-separable) (rholdorf)",
     "LoadImageWithCaption": "Load Image with Caption (rholdorf)",
     "LoadImagesWithCaptionsFromDir": "Load Images with Captions from Dir (rholdorf)",
+    "MergeLorasToFile": "Merge LoRAs to File (rholdorf)",
     "PathSplitter": "Path Splitter (rholdorf)",
     "RandomLineConcatenator": "Random Line Concatenator (rholdorf)",
     "ResolutionSelectorFromDimensions": "Resolution Selector from Dimensions (rholdorf)",
