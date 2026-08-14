@@ -1,3 +1,4 @@
+from .denoise_nodes import ImageDenoiseAffinityStyle
 from .loader_nodes import LoadImagesWithCaptionsFromDir, LoadImageWithCaption
 from .lora_nodes import MergeLorasToFile
 from .nodes import ImageDimensionFitter, ImagePaddingCalculator, PathSplitter
@@ -9,6 +10,7 @@ from .text_nodes import RandomLineConcatenator
 WEB_DIRECTORY = "./web"
 
 NODE_CLASS_MAPPINGS = {
+    "ImageDenoiseAffinityStyle": ImageDenoiseAffinityStyle,
     "ImageDimensionFitter": ImageDimensionFitter,
     "ImagePaddingCalculator": ImagePaddingCalculator,
     "ImageResizeLanczos3NonSeparable": ImageResizeLanczos3NonSeparable,
@@ -22,6 +24,7 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
+    "ImageDenoiseAffinityStyle": "Image Denoise (Affinity style) (rholdorf)",
     "ImageDimensionFitter": "Image Dimension Fitter (rholdorf)",
     "ImagePaddingCalculator": "Image Padding Calculator (rholdorf)",
     "ImageResizeLanczos3NonSeparable": "Image Resize (Lanczos 3 non-separable) (rholdorf)",
