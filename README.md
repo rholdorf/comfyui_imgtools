@@ -27,7 +27,7 @@ only need a browser refresh.
 | Node | Category | Purpose |
 |---|---|---|
 | [Image Denoise (Affinity style)](#image-denoise-affinity-style) | `rholdorf/image` | Wavelet denoise with Affinity Photo's five sliders |
-| [Image Resize (Lanczos 3 non-separable)](#image-resize-lanczos-3-non-separable) | `rholdorf/image` | Radial Lanczos downscale, no diagonal artifacts |
+| [Image Resize (Lanczos 3 non-separable)](#image-resize-lanczos-3-non-separable) | `rholdorf/image` | Radial Lanczos resize, no diagonal artifacts |
 | [Image Dimension Fitter](#image-dimension-fitter) | `rholdorf/image` | Snap a size to the closest native resolution of a model |
 | [Image Padding Calculator](#image-padding-calculator) | `rholdorf/image` | Padding needed to centre an image in a target size |
 | [Load Image with Caption](#load-image-with-caption) | `rholdorf/image` | Load Image + its sidecar `.txt` caption |
@@ -82,7 +82,7 @@ raise `luminance_detail` before lowering `luminance`.
 
 ### Image Resize (Lanczos 3 non-separable)
 
-Downscale with a **radial** Lanczos-3 kernel: the kernel is evaluated on the 2D
+Resize with a **radial** Lanczos-3 kernel: the kernel is evaluated on the 2D
 distance `sqrt(dx² + dy²)` rather than applied as separable passes along X then
 Y. The result is circularly symmetric and free of the diagonal artifacts the
 separable form introduces — this matches Affinity Photo's "Lanczos 3
@@ -93,11 +93,13 @@ separable form introduces — this matches Affinity Photo's "Lanczos 3
 | `image` | IMAGE | — | Input image |
 | `max_width` | INT | 1024 | Bounding width |
 | `max_height` | INT | 1024 | Bounding height |
+| `allow_upscale` | BOOLEAN | false | Also enlarge images smaller than the bounds |
 
 Outputs: `image`, `width`, `height`.
 
-The result fits inside the bounds preserving aspect ratio and **never upscales** —
-an image that already fits is passed through untouched.
+The result fits inside the bounds preserving aspect ratio. By default it **never
+upscales** — an image that already fits is passed through untouched. Enable
+`allow_upscale` to let it grow the image up to the bounds as well.
 
 ### Image Dimension Fitter
 

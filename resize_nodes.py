@@ -116,6 +116,7 @@ class ImageResizeLanczos3NonSeparable:
                 "image": ("IMAGE",),
                 "max_width": ("INT", {"default": 1024, "min": 1, "max": 16384}),
                 "max_height": ("INT", {"default": 1024, "min": 1, "max": 16384}),
+                "allow_upscale": ("BOOLEAN", {"default": False}),
             }
         }
 
@@ -124,10 +125,10 @@ class ImageResizeLanczos3NonSeparable:
     FUNCTION = "resize"
     CATEGORY = "rholdorf/image"
 
-    def resize(self, image, max_width, max_height):
+    def resize(self, image, max_width, max_height, allow_upscale=False):
         _, h, w, _ = image.shape
         scale = min(max_width / w, max_height / h)
-        if scale >= 1.0:
+        if scale >= 1.0 and not allow_upscale:
             return (image, w, h)
         target_w = max(1, round(w * scale))
         target_h = max(1, round(h * scale))
