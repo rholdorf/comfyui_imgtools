@@ -34,6 +34,7 @@ only need a browser refresh.
 | [Load Images with Captions from Dir](#load-images-with-captions-from-dir) | `rholdorf/image` | Batch-load a folder of image/caption pairs |
 | [Save Image with Caption](#save-image-with-caption) | `rholdorf/image` | Save PNG + matching `.txt` caption |
 | [Resolution Selector from Dimensions](#resolution-selector-from-dimensions) | `rholdorf/utils` | Resolution Selector with auto-detected aspect ratio |
+| [Krea Aspect Ratio from Image](#krea-aspect-ratio-from-image) | `rholdorf/utils` | Closest Krea aspect ratio for an image |
 | [Path Splitter](#path-splitter) | `rholdorf/utils` | Split a path into directory / filename / stem |
 | [Merge LoRAs to File](#merge-loras-to-file) | `rholdorf/lora` | Bake two LoRAs into one `.safetensors` |
 | [Random Line Concatenator](#random-line-concatenator) | `rholdorf/text` | Pick a random line from a toggleable pool |
@@ -211,6 +212,14 @@ Outputs: `width`, `height`, `aspect_ratio` (label, also drawn on the node face).
 Ratios recognised: 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, 21:9. Detection uses
 log-space distance so 2:3 and 3:2 are treated symmetrically — linear distance in
 `w/h` biases toward landscape.
+
+### Krea Aspect Ratio from Image
+
+Takes an `image` and outputs the closest `aspect_ratio` among the fixed ratios of
+**Krea Dual Resolution Selector** (krea2-twostage-sampler): 1:1, 4:5, 5:4, 2:3,
+3:2, 3:4, 4:3, 9:16, 16:9, 2.35:1, 21:9. Connect the output straight to that
+node's `aspect_ratio` input (right-click it → convert widget to input on older
+frontends). Detection uses log-space distance, as above.
 
 ### Path Splitter
 

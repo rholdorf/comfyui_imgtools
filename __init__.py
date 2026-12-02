@@ -3,7 +3,7 @@ from .loader_nodes import LoadImagesWithCaptionsFromDir, LoadImageWithCaption
 from .lora_nodes import MergeLorasToFile
 from .nodes import ImageDimensionFitter, ImagePaddingCalculator, PathSplitter
 from .resize_nodes import ImageResizeLanczos3NonSeparable
-from .resolution_nodes import ResolutionSelectorFromDimensions
+from .resolution_nodes import KreaAspectRatioFromImage, ResolutionSelectorFromDimensions
 from .save_nodes import SaveImageWithCaption
 from .text_nodes import RandomLineConcatenator
 
@@ -14,6 +14,7 @@ NODE_CLASS_MAPPINGS = {
     "ImageDimensionFitter": ImageDimensionFitter,
     "ImagePaddingCalculator": ImagePaddingCalculator,
     "ImageResizeLanczos3NonSeparable": ImageResizeLanczos3NonSeparable,
+    "KreaAspectRatioFromImage": KreaAspectRatioFromImage,
     "LoadImageWithCaption": LoadImageWithCaption,
     "LoadImagesWithCaptionsFromDir": LoadImagesWithCaptionsFromDir,
     "MergeLorasToFile": MergeLorasToFile,
@@ -28,6 +29,7 @@ NODE_DISPLAY_NAME_MAPPINGS = {
     "ImageDimensionFitter": "Image Dimension Fitter (rholdorf)",
     "ImagePaddingCalculator": "Image Padding Calculator (rholdorf)",
     "ImageResizeLanczos3NonSeparable": "Image Resize (Lanczos 3 non-separable) (rholdorf)",
+    "KreaAspectRatioFromImage": "Krea Aspect Ratio from Image (rholdorf)",
     "LoadImageWithCaption": "Load Image with Caption (rholdorf)",
     "LoadImagesWithCaptionsFromDir": "Load Images with Captions from Dir (rholdorf)",
     "MergeLorasToFile": "Merge LoRAs to File (rholdorf)",
