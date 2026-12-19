@@ -55,8 +55,11 @@ def _read_caption(image_path: str) -> str:
     txt_path = os.path.splitext(image_path)[0] + ".txt"
     if not os.path.isfile(txt_path):
         return ""
-    with open(txt_path, "r", encoding="utf-8") as f:
-        return f.read()
+    try:
+        with open(txt_path, "r", encoding="utf-8") as f:
+            return f.read()
+    except (OSError, UnicodeDecodeError) as e:
+        raise RuntimeError(f"Failed to read caption file '{txt_path}': {e}") from e
 
 
 class LoadImagesWithCaptionsFromDir:
@@ -125,16 +128,19 @@ class LoadImagesWithCaptionsFromDir:
             if image_load_cap > 0 and idx >= image_load_cap:
                 break
 
-            pil = Image.open(image_path)
-            pil = ImageOps.exif_transpose(pil)
-            rgb = np.array(pil.convert("RGB")).astype(np.float32) / 255.0
-            image_tensor = torch.from_numpy(rgb)[None,]
+            try:
+                pil = Image.open(image_path)
+                pil = ImageOps.exif_transpose(pil)
+                rgb = np.array(pil.convert("RGB")).astype(np.float32) / 255.0
+                image_tensor = torch.from_numpy(rgb)[None,]
 
-            if "A" in pil.getbands():
-                alpha = np.array(pil.getchannel("A")).astype(np.float32) / 255.0
-                mask_tensor = 1.0 - torch.from_numpy(alpha)
-            else:
-                mask_tensor = torch.zeros((64, 64), dtype=torch.float32)
+                if "A" in pil.getbands():
+                    alpha = np.array(pil.getchannel("A")).astype(np.float32) / 255.0
+                    mask_tensor = 1.0 - torch.from_numpy(alpha)
+                else:
+                    mask_tensor = torch.zeros((64, 64), dtype=torch.float32)
+            except Exception as e:
+                raise RuntimeError(f"Failed to read image file '{image_path}': {e}") from e
 
             images.append(image_tensor)
             masks.append(mask_tensor)
